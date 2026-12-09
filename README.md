@@ -50,7 +50,7 @@ Projeto de estudo: usei o Claude Code como tutor para aprender Angular, TypeScri
 Backend (API em `http://localhost:8080`):
 
 ```bash
-cd backend/link-shortner
+cd backend/link-shortener
 ./mvnw quarkus:dev
 ```
 

@@ -19,8 +19,9 @@ li {
   flex-direction: column;
   gap: var(--space-3);
   background-color: #fff;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
+  border: var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
   padding: var(--space-3);
 }
 
@@ -63,7 +64,7 @@ dt::after {
   background-color: color-mix(in srgb, var(--color-error) 10%, transparent);
   color: var(--color-text);
   padding: var(--space-3);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   margin-top: var(--space-4);
 }
 

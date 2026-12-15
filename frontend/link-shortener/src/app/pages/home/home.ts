@@ -1,4 +1,5 @@
 import { DatePipe } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { form, FormField, pattern, required } from '@angular/forms/signals';
 import { RouterLink } from '@angular/router';
@@ -72,14 +73,25 @@ export class Home implements OnInit {
 
     this.linkService.delete(id).subscribe({
       next: () => {
-        this.links.update((links) => (links ?? []).filter((link) => link.id !== id));
+        this.removeFromList(id);
       },
-      error: () =>
-        this.deleteErrorMessage.set('Não foi possível excluir o link. Tente novamente mais tarde.'),
+      error: (httpError: HttpErrorResponse) => {
+        if (httpError.status === 404) {
+          this.removeFromList(id);
+        } else {
+          this.deleteErrorMessage.set(
+            'Não foi possível excluir o link. Tente novamente mais tarde.',
+          );
+        }
+      },
     });
   }
 
   protected onCopy(code: string): void {
     navigator.clipboard.writeText(`${this.shortUrlBase}/${code}`);
+  }
+
+  private removeFromList(id: number): void {
+    this.links.update((links) => (links ?? []).filter((link) => link.id !== id));
   }
 }

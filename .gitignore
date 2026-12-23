@@ -1,5 +1,8 @@
 CLAUDE.md
 
+# Personal design references (mockups)
+docs/design/
+
 # Environment variables / credentials
 .env
 .env.*
